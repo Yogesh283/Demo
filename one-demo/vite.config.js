@@ -27,6 +27,7 @@ export default defineConfig({
             { find: '@/Components/Auth/AuthPremiumShell', replacement: demoShim('AuthPremiumShell.jsx') },
             { find: '@/Layouts/GuestLayout', replacement: demoShim('GuestLayout.jsx') },
             { find: '@/Components/Member/MobilePremiumHeader', replacement: demoShim('MobilePremiumHeader.jsx') },
+            { find: '@/Components/Member/MemberPageShell', replacement: demoShim('MemberPageShell.jsx') },
             { find: '@inertiajs/react', replacement: path.resolve(__dirname, 'src/shim/inertia-react.jsx') },
             { find: '@demo', replacement: path.resolve(__dirname, 'src') },
             { find: '@', replacement: path.resolve(__dirname, 'src/vendor') },

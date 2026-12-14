@@ -777,7 +777,7 @@ export default function AuthenticatedLayout({
                     id="member-main"
                     className={`relative mx-auto w-full max-w-[100vw] px-2.5 sm:px-5 lg:max-w-none lg:px-8 lg:pb-10 lg:pt-[calc(6rem+env(safe-area-inset-top,0px))] ${
                         showMobileFintechNav
-                            ? 'pb-[calc(var(--rx-ds-bottomnav-h)+1.5rem+env(safe-area-inset-bottom,0px))] pt-[calc(5rem+env(safe-area-inset-top,0px))] sm:pt-[calc(5.5rem+env(safe-area-inset-top,0px))]'
+                            ? 'pb-[calc(var(--rx-ds-bottomnav-h)+1.5rem+env(safe-area-inset-bottom,0px))] pt-[calc(4.25rem+env(safe-area-inset-top,0px))] sm:pt-[calc(4.5rem+env(safe-area-inset-top,0px))]'
                             : 'pb-12 pt-[calc(3.5rem+env(safe-area-inset-top,0px)+1rem)] sm:pt-[calc(4rem+env(safe-area-inset-top,0px)+1.25rem)] lg:pb-10'
                     }`}
                 >

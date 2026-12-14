@@ -1,0 +1,61 @@
+/** Mirrors config/income_catalog.php (English labels). */
+export const PLAN_INCOME_ITEMS = [
+    {
+        key: 'participation_rewards',
+        label: 'Staking Reward Rates',
+        short: 'Staking',
+        total: 4820.12,
+        today: 18.42,
+        count: 124,
+        accent: 'sky',
+    },
+    {
+        key: 'community_referrals',
+        label: 'Community Referrals',
+        short: 'Referrals',
+        total: 2910.4,
+        today: 6.25,
+        count: 38,
+        accent: 'violet',
+    },
+    {
+        key: 'affiliate_network_roi',
+        label: 'ROI Sharing',
+        short: 'ROI Share',
+        total: 2104.88,
+        today: 4.1,
+        count: 52,
+        accent: 'emerald',
+    },
+    {
+        key: 'community_leadership',
+        label: 'Community Leadership',
+        short: 'Leadership',
+        total: 1325.15,
+        today: 8.5,
+        count: 11,
+        accent: 'amber',
+    },
+    {
+        key: 'community_team_rewards',
+        label: 'Community Team Rewards',
+        short: 'Team Rewards',
+        total: 1680.0,
+        today: 4.91,
+        count: 29,
+        accent: 'rose',
+    },
+];
+
+export const QUICK_ACCESS = [
+    { routeKey: 'swap', label: 'Swap', blurb: 'Trade USDT ↔ DNET' },
+    { routeKey: 'race-token', label: 'Demo coin', blurb: 'Token & wallet' },
+    { routeKey: 'ico', label: 'ICO', blurb: 'Phase & purchase' },
+    { routeKey: 'investment', label: 'Staking', blurb: 'Packages & claims' },
+    { routeKey: 'direct-team', label: 'Direct Team', blurb: 'Sponsored members' },
+    { routeKey: 'team', label: 'Total Team', blurb: 'Full downline' },
+    { routeKey: 'withdrawal', label: 'Withdrawal', blurb: 'Payout request' },
+    { routeKey: 'wallet', label: 'Wallet', blurb: 'Balances & deposit' },
+    { routeKey: 'transactions', label: 'Total Earnings', blurb: 'All credits' },
+    { routeKey: 'about', label: 'Support', blurb: 'Help & tickets' },
+];

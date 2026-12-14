@@ -4,7 +4,9 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "dev:one-demo": "vite --config one-demo/vite.config.js",
+        "build:one-demo": "vite build --config one-demo/vite.config.js"
     },
     "devDependencies": {
         "@headlessui/react": "^2.0.0",
@@ -24,6 +26,8 @@
     },
     "dependencies": {
         "ethers": "^6.17.0",
-        "framer-motion": "^12.38.0"
+        "framer-motion": "^12.38.0",
+        "react-router-dom": "^7.9.1",
+        "recharts": "^2.15.0"
     }
 }

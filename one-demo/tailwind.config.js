@@ -6,12 +6,7 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('tailwindcss').Config} */
 export default {
-    content: [
-        path.join(dir, 'index.html'),
-        path.join(dir, 'src/**/*.{js,jsx}'),
-        path.join(dir, '../resources/js/**/*.{js,jsx}'),
-        path.join(dir, '../resources/views/**/*.blade.php'),
-    ],
+    content: [path.join(dir, 'index.html'), path.join(dir, 'src/**/*.{js,jsx}')],
     theme: {
         extend: {
             fontFamily: {

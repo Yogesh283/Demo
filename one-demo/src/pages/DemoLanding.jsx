@@ -1,5 +1,6 @@
 import { DEMO_PROJECT_NAME, DEMO_TAGLINE } from '@demo/brand/demoBrand';
 import DemoLogo from '@demo/components/DemoLogo';
+import InvestmentDailyRoiLandingSection from '@demo/components/InvestmentDailyRoiLandingSection';
 import { EMBLEM_PLAN_INTRO, EMBLEM_PLAN_PILLARS } from '@demo/mock/emblemPlanCopy';
 import { PLAN_INCOME_ITEMS } from '@demo/mock/planIncome';
 import { usd } from '@demo/lib/format';
@@ -49,12 +50,16 @@ export default function DemoLanding() {
                 </nav>
             </header>
 
-            <main className="relative z-10 mx-auto max-w-6xl px-5 pb-24 pt-8 sm:px-8 sm:pt-16">
-                <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
-                    <p className="demo-landing__badge inline-flex items-center gap-2 rounded-full px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.2em]">
-                        UAT ready · English UI
-                    </p>
-                    <h1 className="mt-6 max-w-3xl font-poppins text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl">
+            <main className="relative z-10 mx-auto max-w-6xl px-5 pb-24 pt-6 sm:px-8 sm:pt-10">
+                <InvestmentDailyRoiLandingSection />
+
+                <motion.div
+                    className="mt-16 sm:mt-20"
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.55 }}
+                >
+                    <h1 className="max-w-3xl font-poppins text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl">
                         Preview the{' '}
                         <span className="demo-landing__headline-gradient bg-clip-text text-transparent">
                             Community Rewards Program

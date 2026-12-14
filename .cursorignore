@@ -1,0 +1,27 @@
+﻿# Keep Agent context lean — large / generated / noise
+node_modules/
+vendor/
+public/build/
+public/hot/
+public/storage/
+storage/logs/
+storage/framework/
+bootstrap/cache/
+
+contracts/node_modules/
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+contracts/coverage/
+contracts/backup/
+contracts/scripts/__pycache__/
+contracts/scripts/_*/
+contracts/slither-stderr.txt
+contracts/deployments/abis/
+
+*.log
+*.zip
+*.pem
+.phpunit.result.cache
+docs/_slither_*.json
+AUDIT_REPORT_FINAL.md

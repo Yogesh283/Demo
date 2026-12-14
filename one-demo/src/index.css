@@ -119,6 +119,79 @@ body {
     background: rgba(255, 255, 255, 0.03);
 }
 
+.demo-landing__invest-spotlight {
+    border-color: rgba(167, 139, 250, 0.45);
+    background: linear-gradient(135deg, rgba(76, 29, 149, 0.35), rgba(6, 78, 59, 0.22), rgba(30, 27, 75, 0.5));
+    box-shadow:
+        0 0 0 1px rgba(52, 211, 153, 0.12) inset,
+        0 24px 80px -32px rgba(124, 58, 237, 0.55);
+    backdrop-filter: blur(14px);
+}
+
+.demo-landing__iroi-badge {
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(52, 211, 153, 0.15));
+    color: #fef3c7;
+}
+
+.demo-landing__iroi-title {
+    background-image: linear-gradient(90deg, #fde68a, #6ee7b7, #67e8f9, #c4b5fd);
+}
+
+.demo-landing__iroi-stat {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+}
+
+.demo-landing__iroi-card--violet {
+    background: linear-gradient(145deg, rgba(124, 58, 237, 0.25), rgba(15, 10, 30, 0.7));
+    border-color: rgba(167, 139, 250, 0.35);
+}
+
+.demo-landing__iroi-card--emerald {
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.22), rgba(10, 20, 18, 0.75));
+    border-color: rgba(52, 211, 153, 0.35);
+}
+
+.demo-landing__iroi-card--cyan,
+.demo-landing__iroi-card--amber {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.18), rgba(20, 14, 8, 0.75));
+    border-color: rgba(251, 191, 36, 0.32);
+}
+
+.demo-landing__iroi-step {
+    display: block;
+    cursor: default;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.75rem 1rem;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.demo-landing__iroi-step:hover {
+    border-color: rgba(52, 211, 153, 0.35);
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.demo-landing__iroi-chart {
+    border-radius: 1rem;
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    background: linear-gradient(160deg, rgba(8, 47, 73, 0.35), rgba(15, 10, 30, 0.65));
+    padding: 1rem 1.25rem;
+}
+
+.demo-landing__iroi-stake {
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    background: linear-gradient(145deg, rgba(30, 18, 45, 0.8), rgba(8, 4, 12, 0.65));
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.demo-landing__iroi-stake:hover {
+    transform: translateY(-2px);
+    border-color: rgba(52, 211, 153, 0.4);
+}
+
 /* Member glass / hover */
 .demo-glass-card {
     box-shadow: 0 8px 32px -16px rgba(37, 99, 235, 0.18);

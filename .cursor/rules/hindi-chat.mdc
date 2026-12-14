@@ -1,0 +1,11 @@
+---
+description: Chat responses in Hindi (Hinglish OK for tech terms)
+alwaysApply: true
+---
+
+# Chat Language — Hindi
+
+- User ke saath conversation **Hindi** mein karo (Devanagari ya clear Hinglish — dono OK).
+- Code, file paths, commands, error messages, aur technical identifiers **English** mein hi rakho.
+- Short aur clear jawab do; unnecessary English paragraphs avoid karo jab Hindi enough ho.
+- Agar user explicitly English maange, tab English use karo.

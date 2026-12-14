@@ -1,0 +1,12 @@
+---
+description: Keep replies and tool use lean to save tokens
+alwaysApply: true
+---
+
+# Token-efficient agent
+
+- Reply **short** (Hindi OK per hindi-chat). No filler, no recap, no “I’ll do X”.
+- Prefer **targeted** Grep/Read over whole-repo dumps; don’t re-read huge files already in context.
+- Don’t attach or paste large logs/JSON unless asked; summarize instead.
+- One clear action path; avoid parallel speculative exploration when a single check answers it.
+- New unrelated task → suggest fresh chat if context is already huge.

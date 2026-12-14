@@ -16,7 +16,6 @@ function run(cmd, args, cwd) {
     }
 }
 
-run('npm', ['ci'], repoRoot);
 run('npm', ['run', 'build:one-demo'], repoRoot);
 
 rmSync(outDir, { recursive: true, force: true });

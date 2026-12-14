@@ -1,0 +1,60 @@
+---
+description: RACE tokenomics is permanently locked — never change supply, ICO, expense, or mint caps
+alwaysApply: true
+---
+
+# RACE TOKEN — FINAL LOCKED TOKEN RULE
+
+**RACE TOKENOMICS IS FINAL AND PERMANENTLY LOCKED.**
+
+Do NOT modify, redesign, rebalance, reinterpret, or change: supply, allocation, tokenomics, mint limits, ICO allocation, expense allocation, or approved token rules.
+
+## Immutable numbers
+
+| Bucket | Amount |
+|--------|--------|
+| MAX_SUPPLY | **150,000,000** RACE (15 Crore) |
+| ICO | **600,000** RACE (6 Lakh) max |
+| Expense (Marketing/Dev/Extra) | **30,000,000** RACE (3 Crore) via **3-of-5 Multisig** |
+| Remaining supply | **119,400,000** RACE — do not auto-create new allocations |
+
+## Must preserve
+
+- User income → **real on-chain RACE** (not virtual/DB as final ownership).
+- Minting always `totalSupply <= MAX_SUPPLY`; no unlimited/hidden/admin mint; no second supply mechanism.
+- ICO bucket separate from income emission and from expense Multisig.
+- Multisig stays **3-of-5** (never single-owner treasury; no admin backdoor).
+- BSC; Laravel = index/history/UI only for RACE ownership.
+- **Do not change** existing income formulas/percentages/business rules unless user explicitly asks.
+
+## STOP rule
+
+Before changing any Solidity token / tokenomics constant: inspect first.
+
+If a change would touch MAX_SUPPLY, ICO/expense allocation, mint caps, decimals, supply distribution, multisig threshold, or approved token architecture:
+
+```
+TOKENOMICS LOCKED — CHANGE NOT ALLOWED.
+```
+
+Do **not** implement. Report conflict and wait for explicit instruction.
+
+## Locked surfaces
+
+Treat as LOCKED: `RaceCoin.sol`, tokenomics constants/config, ICO cap, expense allocation, mint authority design.
+
+Do not: change MAX_SUPPLY / allocations / ICO cap / expense allocation; add unlimited mint; remove supply protection; change decimals; create another RACE token; duplicate mint authority; bypass access control.
+
+## Allowed work
+
+Other contracts, Laravel, React, indexer, tests, deploy scripts, UI — **only** to integrate with the locked token, without altering tokenomics.
+
+## Tests to maintain
+
+MAX_SUPPLY=150M; ICO≤600k; expense≤30M; unauthorized mint reverts; supply never exceeds max; Multisig 3-of-5; income mint cannot bypass MAX_SUPPLY; no double claim; ICO ≠ reward bucket crossover; no hidden unlimited mint.
+
+## Conflict with existing code
+
+If repo files disagree with these locked numbers (e.g. code still has 50M), **do not silently “fix” tokenomics**. Report the conflict clearly and wait.
+
+**FINAL:** Tokenomics change = NOT ALLOWED. Integration / security / bugs / tests / deploy / indexing / UI only.

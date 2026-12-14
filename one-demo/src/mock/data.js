@@ -18,6 +18,9 @@ export const memberStats = {
     raceBalance: 18420.5521,
     racePriceUsd: 0.1245,
     withdrawnUsd: 3200,
+    roiTodayPct: 2.34,
+    portfolioChangePct: 12.8,
+    apyHighlight: 18.5,
 };
 
 export const incomeBreakdown = [

@@ -5,6 +5,7 @@ import { setupRouteGlobal } from '@demo/demo/routes';
 import App from './App';
 import '../../resources/css/app.css';
 import './index.css';
+import './styles/trading-theme.css';
 
 setupRouteGlobal();
 

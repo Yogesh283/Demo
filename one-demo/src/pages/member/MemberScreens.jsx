@@ -1,6 +1,6 @@
 import AuthenticatedLayout from '@demo/layouts/DemoAuthenticatedLayout';
 import MemberPageShell from '@/Components/Member/MemberPageShell';
-import MemberPageHero from '@/Components/Member/MemberPageHero';
+import TradingPageHeader from '@demo/components/TradingPageHeader';
 import DemoMemberDashboard from '@demo/components/DemoMemberDashboard';
 import DemoTxnTable from '@demo/components/DemoTxnTable';
 import { useDemoToast } from '@demo/components/DemoToast';
@@ -18,7 +18,7 @@ function Shell({ title, subtitle, children, showReferralFab = false }) {
         <AuthenticatedLayout memberSurface="race" showMobileFintechNav showReferralFab={showReferralFab} pageTitle={title}>
             <Head title={title} />
             <MemberPageShell aligned>
-                {subtitle ? <MemberPageHero title={title} subtitle={subtitle} /> : null}
+                {subtitle ? <TradingPageHeader title={title} subtitle={subtitle} /> : null}
                 {children}
             </MemberPageShell>
         </AuthenticatedLayout>
@@ -69,7 +69,7 @@ export function MemberSwapPage() {
     const [amt, setAmt] = useState('500');
     return (
         <Shell title="Swap" subtitle="Buy DNET with USDT (simulated).">
-            <div className="race-glass demo-glass-card mx-auto max-w-lg rounded-2xl border border-cyan-400/25 p-6 backdrop-blur-md">
+            <div className="trading-panel mx-auto max-w-lg rounded-2xl p-6">
                 <input
                     type="number"
                     value={amt}
@@ -234,8 +234,8 @@ export function MemberSelfHoldPage() {
 
 function GlassStat({ label, value }) {
     return (
-        <div className="rx-stat-gradient demo-glass-card rounded-2xl border border-cyan-400/20 p-5 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-cyan-400/45">
-            <p className="text-[0.65rem] font-bold uppercase tracking-wider text-cyan-300/80">{label}</p>
+        <div className="trading-stat-card rounded-2xl p-5">
+            <p className="text-[0.65rem] font-bold uppercase tracking-wider text-emerald-400/80">{label}</p>
             <p className="mt-2 font-mono text-xl font-bold text-white">{value}</p>
         </div>
     );
@@ -243,7 +243,7 @@ function GlassStat({ label, value }) {
 
 function MotionTier({ tier: t }) {
     return (
-        <div className="race-glass demo-glass-card rounded-2xl border border-amber-400/25 p-5 backdrop-blur-md transition hover:border-amber-400/50">
+        <div className="trading-panel rounded-2xl p-5 transition hover:border-emerald-400/40">
             <h3 className="font-bold text-white">{t.tier}</h3>
             <p className="mt-1 text-sm text-slate-400">{t.requirement}</p>
             <p className="mt-2 font-semibold text-amber-300">Bonus {t.bonus}</p>

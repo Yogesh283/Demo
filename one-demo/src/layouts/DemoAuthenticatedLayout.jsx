@@ -663,7 +663,9 @@ export default function AuthenticatedLayout({
 
             <div
                 className={`member-portal race-theme relative max-w-[100vw] overflow-x-clip font-sans antialiased ${
-                    isRaceShell ? 'member-portal--race' : 'member-portal--fintech-light bg-gradient-to-b from-sky-100/80 via-white to-slate-50'
+                    isRaceShell
+                        ? 'demo-trading-shell member-portal--race'
+                        : 'member-portal--fintech-light bg-gradient-to-b from-sky-100/80 via-white to-slate-50'
                 }`}
             >
             {isRaceShell ? (

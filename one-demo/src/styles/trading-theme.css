@@ -1,0 +1,107 @@
+/* ROI / trading / investing — member panel skin */
+.demo-trading-shell {
+    --trade-bg: #05080f;
+    --trade-panel: rgba(12, 18, 32, 0.88);
+    --trade-border: rgba(34, 197, 94, 0.22);
+    --trade-green: #22c55e;
+    --trade-red: #ef4444;
+    --trade-gold: #fbbf24;
+    --trade-grid: rgba(34, 197, 94, 0.06);
+}
+
+.demo-trading-shell.member-portal--race {
+    background: radial-gradient(120% 80% at 50% -20%, rgba(34, 197, 94, 0.12), transparent 55%),
+        radial-gradient(80% 50% at 100% 0%, rgba(59, 130, 246, 0.08), transparent 45%), var(--trade-bg) !important;
+}
+
+.demo-trading-shell .race-particles {
+    opacity: 0.15 !important;
+    background-image: linear-gradient(var(--trade-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--trade-grid) 1px, transparent 1px) !important;
+    background-size: 32px 32px !important;
+}
+
+.trading-ticker {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.08), rgba(15, 23, 42, 0.6), rgba(34, 197, 94, 0.05));
+    padding: 0.5rem 1rem;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.trading-ticker span.up {
+    color: var(--trade-green);
+}
+
+.trading-ticker span.down {
+    color: var(--trade-red);
+}
+
+.trading-panel {
+    border: 1px solid rgba(34, 197, 94, 0.18);
+    background: var(--trade-panel);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 40px -20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(34, 197, 94, 0.12);
+}
+
+.trading-stat-card {
+    border: 1px solid rgba(34, 197, 94, 0.15);
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(8, 12, 22, 0.95));
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.trading-stat-card:hover {
+    border-color: rgba(34, 197, 94, 0.4);
+    transform: translateY(-2px);
+}
+
+.trading-stat-card .roi-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 0.1rem 0.45rem;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.trading-stat-card .roi-pill.up {
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+}
+
+.trading-page-hero {
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    background: linear-gradient(135deg, rgba(6, 24, 18, 0.95), rgba(8, 14, 28, 0.92));
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+.trading-page-hero h1 {
+    font-family: Poppins, system-ui, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.trading-shortcut {
+    border: 1px solid rgba(34, 197, 94, 0.15);
+    background: rgba(8, 14, 24, 0.8);
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.trading-shortcut:hover {
+    border-color: rgba(34, 197, 94, 0.45);
+    background: rgba(34, 197, 94, 0.06);
+}
+
+.demo-trading-shell .demo-txn-table {
+    border-color: rgba(34, 197, 94, 0.15) !important;
+}
+
+.demo-trading-shell .demo-txn-row:hover {
+    background: rgba(34, 197, 94, 0.07) !important;
+}

@@ -1,0 +1,11 @@
+# Optional Blueprint — or mirror these in Render Dashboard.
+services:
+    - type: web
+      name: demo-network
+      runtime: static
+      rootDir: frontend
+      buildCommand: npm install && npm run build
+      staticPublishPath: dist
+      envVars:
+          - key: NODE_VERSION
+            value: "20"

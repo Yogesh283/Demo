@@ -1,0 +1,166 @@
+/**
+ * RACE Network — Premium v3 (dark neon glass).
+ * Cascades across all `.member-portal--race`, `.guest-race`, `.rx-dark-scope` pages.
+ */
+
+.member-portal--race,
+.guest-race {
+    --race-glass-bg: linear-gradient(
+        145deg,
+        rgba(15, 23, 42, 0.82) 0%,
+        rgba(8, 12, 28, 0.72) 45%,
+        rgba(6, 20, 24, 0.68) 100%
+    );
+    --race-glass-border: rgba(56, 189, 248, 0.22);
+    --race-neon-cyan: #22d3ee;
+    --race-neon-blue: #3b82f6;
+    --race-neon-violet: #a78bfa;
+    --race-neon-green: #34d399;
+    --rx-v3-sidebar: linear-gradient(180deg, #050816 0%, #0a1028 55%, #061018 100%);
+    --rx-v3-glow: 0 0 40px rgba(56, 189, 248, 0.12), 0 0 80px rgba(139, 92, 246, 0.08);
+}
+
+.member-portal--race .race-glass,
+.member-portal--race .race-pdf-panel,
+.guest-race .race-glass {
+    background: var(--race-glass-bg) !important;
+    border-color: var(--race-glass-border) !important;
+    box-shadow: var(--rx-ds-shadow-card), var(--rx-v3-glow);
+    backdrop-filter: blur(16px);
+}
+
+.member-portal--race .race-glass:hover {
+    border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+/* Shell chrome */
+.member-portal--race #member-sidebar > div {
+    background: var(--rx-v3-sidebar) !important;
+    box-shadow: 8px 0 40px rgba(2, 6, 23, 0.55), inset -1px 0 0 rgba(56, 189, 248, 0.12);
+}
+
+.member-portal--race #member-header-desktop {
+    background: rgba(8, 14, 32, 0.88) !important;
+    border-bottom-color: rgba(56, 189, 248, 0.28) !important;
+    box-shadow: 0 8px 32px -16px rgba(37, 99, 235, 0.35);
+    backdrop-filter: blur(14px);
+}
+
+.member-portal--race .rx-mobile-topbar__shell {
+    background: rgba(8, 14, 32, 0.94) !important;
+    border-bottom-color: rgba(34, 211, 238, 0.35) !important;
+}
+
+/* Gradient stat cards (shared component class) */
+.rx-stat-gradient {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--rx-ds-radius-lg);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: linear-gradient(
+        135deg,
+        rgba(59, 130, 246, 0.12) 0%,
+        rgba(15, 23, 42, 0.75) 40%,
+        rgba(16, 185, 129, 0.1) 100%
+    );
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 40px -20px rgba(37, 99, 235, 0.45);
+}
+
+.rx-stat-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.04) 50%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Tables */
+.member-portal--race .rx-table-glass {
+    border-radius: var(--rx-ds-radius-lg);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+.member-portal--race .rx-table-glass thead {
+    background: rgba(30, 41, 59, 0.65);
+}
+
+.member-portal--race .rx-table-glass tbody tr {
+    transition: background 0.15s ease;
+}
+
+.member-portal--race .rx-table-glass tbody tr:hover {
+    background: rgba(56, 189, 248, 0.08);
+}
+
+/* Badges */
+.rx-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.rx-badge--success {
+    color: var(--race-neon-green);
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.rx-badge--pending {
+    color: #fcd34d;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.rx-badge--info {
+    color: var(--race-neon-cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+/* Bottom nav */
+.member-portal--race .rx-bottomnav.rx-mobile-bottomnav {
+    background: rgba(5, 10, 24, 0.92) !important;
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    backdrop-filter: blur(16px);
+}
+
+.member-portal--race .rx-bottomnav__item[aria-current='page'] {
+    color: var(--race-neon-cyan) !important;
+}
+
+/* Canvas */
+.member-portal--race.member-portal--race {
+    background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.12), transparent),
+        radial-gradient(ellipse 40% 30% at 100% 0%, rgba(167, 139, 250, 0.08), transparent),
+        #030712 !important;
+}
+
+.member-portal--race .rx-dash-premium .rx-dp-glow {
+    opacity: 0.55;
+    filter: blur(48px);
+}
+
+.member-portal--race .rx-dash-trading {
+    position: relative;
+}
+
+.member-portal--race .rx-dash-hero {
+    box-shadow: 0 20px 60px -24px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(34, 211, 238, 0.15);
+}
+
+.member-portal--race .rx-dash-panel:hover {
+    border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+.member-portal--race .rx-market-ticker {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(6, 12, 28, 0.85)) !important;
+}

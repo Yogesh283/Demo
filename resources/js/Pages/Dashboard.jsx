@@ -1,6 +1,32 @@
+import {
+    IncomeAnalyticsChart,
+    IncomeDistributionDonut,
+    PlanIncomeDonut,
+    ProfitLossChart,
+    RewardsBarChart,
+    RoiPerformanceChart,
+    TeamGrowthChart,
+} from '@/Components/Dashboard/DashboardCharts';
+import {
+    DashboardQuickActions,
+    DashboardWelcomeHeader,
+    MarketOverviewPanel,
+    RecentTransactionsTable,
+    RewardsOverview,
+    StakingOverview,
+    TeamOverview,
+} from '@/Components/Dashboard/DashboardModules';
+import {
+    Icon3DChart,
+    Icon3DCoins,
+    Icon3DProfit,
+    Icon3DStake,
+    Icon3DTrophy,
+    Icon3DWallet,
+    PremiumStatCard,
+} from '@/Components/Dashboard/DashboardVisuals';
 import PlanIncomeSection from '@/Components/PlanIncomeSection';
 import LiveIncomeTicker from '@/Components/Member/LiveIncomeTicker';
-import MemberPageHero from '@/Components/Member/MemberPageHero';
 import MemberPageShell from '@/Components/Member/MemberPageShell';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { formatMemberCode } from '@/lib/memberCode';
@@ -26,6 +52,15 @@ function formatUsdt(value) {
     return s === '—' ? '—' : `${s} USDT`;
 }
 
+function formatRaceBalance(value) {
+    const n = Number(value);
+    if (Number.isNaN(n)) return '—';
+    return `${new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 4,
+    }).format(n)} RACE`;
+}
+
 function formatRacePriceUsd(value) {
     const n = Number(value);
     if (Number.isNaN(n)) return '—';
@@ -48,6 +83,7 @@ const defaultSummary = {
     },
     race_coin_balance: '0.0000',
     race_coin_price_usd: '0.10',
+    race_coin_price_source: '',
     lifetime_credits_usd: '0.00',
     total_income_usd: '0.00',
     today_income_usd: '0.00',
@@ -100,13 +136,11 @@ const defaultSummary = {
 function DpCard({ className = '', children, hover = true }) {
     return (
         <div
-            className={`relative overflow-hidden rounded-[1.25rem] border border-white/90 bg-white/90 shadow-[0_6px_24px_-12px_rgba(37,99,235,0.16)] ${
-                hover
-                    ? 'transition duration-200 hover:border-sky-200/90 hover:shadow-[0_10px_28px_-12px_rgba(37,99,235,0.22)]'
-                    : ''
+            className={`race-glass relative overflow-hidden rounded-[1.25rem] border border-white/10 bg-[#0a1020]/55 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.55)] ${
+                hover ? 'transition duration-200 hover:border-cyan-400/25 hover:shadow-[0_16px_48px_-16px_rgba(34,211,238,0.12)]' : ''
             } ${className}`}
         >
-            <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/40 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/25 to-transparent" />
             {children}
         </div>
     );
@@ -120,16 +154,16 @@ function DailyEarningCard({ amountUsd, count, dateLabel, dailyClaims, virtualCom
     const hasStakingToday = stakingUsd > 0 || todayClaimCount > 0;
 
     return (
-        <DpCard className="border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 via-white/80 to-sky-50/50 p-5 sm:p-6">
+        <DpCard className="border-emerald-400/20 bg-gradient-to-br from-emerald-500/[0.08] via-[#0a1020]/80 to-cyan-500/[0.06] p-5 sm:p-6">
             <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                    <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-emerald-700">Daily earning</p>
-                    <p className="mt-1 text-xs font-medium text-slate-500">
+                    <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-emerald-300">Daily earning</p>
+                    <p className="mt-1 text-xs font-medium text-slate-400">
                         Total income today · all 6 reward types · {dateLabel || 'Today'}
                     </p>
                     <p
                         className={`mt-3 font-mono text-3xl font-extrabold tracking-tight sm:text-4xl ${
-                            hasEarnings || hasStakingToday ? 'text-emerald-600' : 'text-slate-400'
+                            hasEarnings || hasStakingToday ? 'text-emerald-400' : 'text-slate-500'
                         }`}
                     >
                         {formatUsd(amountUsd)}
@@ -140,13 +174,13 @@ function DailyEarningCard({ amountUsd, count, dateLabel, dailyClaims, virtualCom
                             : 'No income credited yet today'}
                     </p>
 
-                    <div className="mt-4 rounded-xl border border-emerald-200/70 bg-white/80 px-3 py-3">
-                        <p className="text-[0.65rem] font-bold uppercase tracking-wider text-emerald-800">
+                    <div className="mt-4 rounded-xl border border-emerald-400/25 bg-emerald-500/[0.06] px-3 py-3">
+                        <p className="text-[0.65rem] font-bold uppercase tracking-wider text-emerald-200">
                             Staking income today
                         </p>
                         <p
                             className={`mt-1 font-mono text-xl font-extrabold ${
-                                hasStakingToday ? 'text-emerald-700' : 'text-slate-400'
+                                hasStakingToday ? 'text-emerald-400' : 'text-slate-500'
                             }`}
                         >
                             {hasStakingToday ? '+' : ''}
@@ -158,7 +192,7 @@ function DailyEarningCard({ amountUsd, count, dateLabel, dailyClaims, virtualCom
                                 : 'No staking claim yet today — appears after you claim or mint'}
                         </p>
                         {(claims.compounds ?? []).length > 0 ? (
-                            <p className="mt-2 border-t border-violet-100 pt-2 text-[11px] font-semibold text-violet-800">
+                            <p className="mt-2 border-t border-violet-400/20 pt-2 text-[11px] font-semibold text-violet-300">
                                 {(claims.compounds ?? []).length} compound
                                 {(claims.compounds ?? []).length === 1 ? '' : 's'} today — listed under Staking
                             </p>
@@ -166,7 +200,7 @@ function DailyEarningCard({ amountUsd, count, dateLabel, dailyClaims, virtualCom
                     </div>
                 </div>
                 <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-end">
-                    <div className="flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-emerald-200/80 bg-white/90 text-emerald-600 shadow-sm sm:self-auto">
+                    <div className="flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-400 shadow-sm sm:self-auto">
                         <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
                             <path
                                 strokeLinecap="round"
@@ -184,7 +218,7 @@ function DailyEarningCard({ amountUsd, count, dateLabel, dailyClaims, virtualCom
                     ) : null}
                     <Link
                         href={route('transactions')}
-                        className="inline-flex items-center justify-center rounded-xl border border-emerald-200/80 bg-white/90 px-4 py-2 text-xs font-bold text-emerald-800 shadow-sm transition hover:bg-emerald-50"
+                        className="inline-flex items-center justify-center rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-4 py-2 text-xs font-bold text-emerald-200 shadow-sm transition hover:bg-emerald-500/20"
                     >
                         View earnings ledger →
                     </Link>
@@ -244,16 +278,16 @@ function ReferralLinkCopyCard() {
         <DpCard className="p-4 sm:p-5">
             <div className="relative flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563EB] sm:text-[11px]">Referral</p>
-                    <h3 className="mt-1 font-poppins text-lg font-bold text-[#0F172A] sm:text-xl">Your referral link</h3>
-                    <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300 sm:text-[11px]">Referral</p>
+                    <h3 className="mt-1 font-poppins text-lg font-bold text-white sm:text-xl">Your referral link</h3>
+                    <p className="mt-1 text-xs text-slate-400 sm:text-sm">
                         Copy the link below and share it with friends — they can sign up using your join code.
                     </p>
                 </div>
             </div>
             {code ? (
-                <p className="mt-2 font-mono text-xs font-semibold text-slate-600">
-                    Join code: <span className="text-[#2563EB]">{code}</span>
+                <p className="mt-2 font-mono text-xs font-semibold text-slate-400">
+                    Join code: <span className="text-cyan-300">{code}</span>
                 </p>
             ) : null}
             <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-stretch">
@@ -700,145 +734,30 @@ export default function Dashboard({
         { preserveScroll: true, preserveState: true },
     );
 
-    const topCards = useMemo(() => [
-        {
-            title: 'Total balance',
-            value: formatUsdt(summary.balance_usd),
-            sub: `Daily claim ${formatUsdt(buckets.daily_claim_usd)} · Other ${formatUsdt(buckets.other_usd)}`,
-            tintClass: 'bg-blue-400/30',
-            icon: (
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125H18.75a60.07 60.07 0 01-15.797 2.101c-.727.198-1.453-.342-1.453-1.096V18.75M18.75 4.5h.008v.008H18.75V4.5z"
-                    />
-                </svg>
-            ),
-        },
-        {
-            title: 'Total reward earned',
-            value: formatUsd(summary.total_income_usd ?? summary.lifetime_credits_usd),
-            sub: `${formatUsdt(summary.balance_usd)} remaining · USD only`,
-            tintClass: 'bg-emerald-400/25',
-            icon: (
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l5.94-2.28m-5.94 2.28l2.28 5.941" />
-                </svg>
-            ),
-        },
-        {
-            title: 'Active package',
-            value: formatUsd(summary.active_principal_usd ?? summary.principal_invested_usd),
-            sub:
-                summary.active_investments > 0
-                    ? `${summary.active_investments} active position${summary.active_investments === 1 ? '' : 's'} · stake-time value`
-                    : summary.active_package_locked
-                      ? 'Stake-time locked value'
-                      : null,
-            tintClass: 'bg-sky-400/30',
-            icon: (
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
-                    />
-                </svg>
-            ),
-        },
-        {
-            title: 'RACE coin price',
-            value: formatRacePriceUsd(summary.race_coin_price_usd),
-            sub: 'Swap live price',
-            tintClass: 'bg-cyan-400/25',
-            icon: (
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                </svg>
-            ),
-        },
-        {
-            title: 'Total team',
-            value: String(summary.team_size),
-            sub: `${summary.direct_referrals} direct · all levels`,
-            tintClass: 'bg-violet-400/25',
-            icon: (
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M18 18.72a9.09 9.09 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666M18 18.72a9.09 9.09 0 005.06-2.687m0 0a9.01 9.01 0 00-.94-3.197m0 0A9 9 0 005.64 5.64m9.367 9.367a9 9 0 00-9.367 9.367m9.367-9.367c.11-.408.17-.84.17-1.284m0 0a3 3 0 01-6 0m6 0a3 3 0 00-6 0"
-                    />
-                </svg>
-            ),
-        },
-        {
-            title: 'Total team business',
-            value: formatUsd(summary.total_team_business_usd),
-            sub: 'Unlimited team investment volume',
-            tintClass: 'bg-fuchsia-400/25',
-            icon: (
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375A1.125 1.125 0 012.25 19.5v-.75"
-                    />
-                </svg>
-            ),
-        },
-        {
-            title: 'Total withdrawal',
-            value: formatUsdt(summary.total_withdrawn_usd),
-            sub:
-                Number(summary.total_withdrawn_count) > 0
-                    ? `${summary.total_withdrawn_count} completed`
-                    : 'No withdrawals yet',
-            tintClass: 'bg-amber-400/25',
-            icon: (
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
-                    />
-                </svg>
-            ),
-        },
-    ], [
-        summary.balance_usd,
-        buckets.daily_claim_usd,
-        buckets.other_usd,
-        summary.income_pct?.total,
-        summary.income_pct?.roi,
-        summary.race_coin_price_usd,
-        summary.total_income_usd,
-        summary.lifetime_credits_usd,
-        summary.income_payout_count,
-        summary.active_principal_usd,
-        summary.active_package_locked,
-        summary.principal_invested_usd,
-        summary.active_investments,
-        summary.team_size,
-        summary.direct_referrals,
-        summary.total_team_business_usd,
-        summary.total_withdrawn_usd,
-        summary.total_withdrawn_race,
-        summary.total_withdrawn_count,
-    ]);
+    const incomeSpark = useMemo(
+        () => (summary.monthly_income_series ?? []).map((r) => Number(r.total_usd) || 0),
+        [summary.monthly_income_series],
+    );
+
+    const portfolioValueUsd = useMemo(() => {
+        const balance = Number(summary.balance_usd) || 0;
+        const active = Number(summary.active_principal_usd) || 0;
+        const raceUsd =
+            (Number(summary.race_coin_balance) || 0) * (Number(summary.race_coin_price_usd) || 0);
+        return balance + active + raceUsd;
+    }, [summary.balance_usd, summary.active_principal_usd, summary.race_coin_balance, summary.race_coin_price_usd]);
+
+    const typeLabels = page.props.incomeHub?.type_labels ?? {};
+
+    const memberCode = user?.member_number ? formatMemberCode(user.member_number) : null;
 
     return (
         <AuthenticatedLayout pageTitle="Dashboard" memberSurface="race" showMobileFintechNav mobileFintechPageTitle="Dashboard" showReferralFab>
             <Head title="Dashboard" />
 
-            <MemberPageShell particles={false}>
+            <MemberPageShell particles className="rx-dash-trading space-y-5 sm:space-y-6">
                     <LiveIncomeTicker />
-                    <MemberPageHero kicker="Member dashboard" title={`Welcome back, ${displayName}`} variant="pdf" icon="dashboard" />
+                    <DashboardWelcomeHeader displayName={displayName} memberCode={memberCode} activation={memberActivation} />
 
                     <MemberActivationStatusCard
                         activation={memberActivation}
@@ -846,23 +765,129 @@ export default function Dashboard({
                         isTestnet={isTestnet}
                     />
 
+                    <DashboardQuickActions />
+
                     {Number(held_ico?.count) > 0 ? (
-                        <div className="rounded-2xl border border-amber-400/40 bg-amber-50/90 p-4 ring-1 ring-amber-300/50 sm:p-5">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">
-                                ICO stake pending
-                            </p>
-                            <p className="mt-1 text-sm text-slate-800">
+                        <div className="race-glass rounded-2xl border border-amber-400/35 bg-amber-500/[0.08] p-4 sm:p-5">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">ICO stake pending</p>
+                            <p className="mt-1 text-sm text-slate-300">
                                 You have {held_ico.count} ICO purchase
                                 {Number(held_ico.count) === 1 ? '' : 's'} waiting — create the on-chain stake to activate.
                             </p>
                             <Link
                                 href={route('ico')}
-                                className="mt-3 inline-flex min-h-[2.75rem] items-center justify-center rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white hover:brightness-110"
+                                className="mt-3 inline-flex min-h-[2.75rem] items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white hover:brightness-110"
                             >
                                 Open ICO — Create Your Stake
                             </Link>
                         </div>
                     ) : null}
+
+                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6 xl:gap-4">
+                        <PremiumStatCard
+                            title="Total portfolio"
+                            value={formatUsd(portfolioValueUsd)}
+                            sub="Balance + active principal + RACE at swap price"
+                            trend={summary.income_pct?.total}
+                            sparkValues={incomeSpark}
+                            accent="from-cyan-400/30 to-blue-600/20"
+                            borderGlow="border-cyan-400/25"
+                            icon={<Icon3DWallet />}
+                            delay={0}
+                        />
+                        <PremiumStatCard
+                            title="Total investment"
+                            value={formatUsd(summary.principal_invested_usd)}
+                            sub={`Active ${formatUsd(summary.active_principal_usd)}`}
+                            trend={summary.income_pct?.matching}
+                            sparkValues={incomeSpark}
+                            accent="from-indigo-500/30 to-violet-600/20"
+                            borderGlow="border-indigo-400/25"
+                            icon={<Icon3DStake />}
+                            delay={0.04}
+                        />
+                        <PremiumStatCard
+                            title="Total ROI"
+                            value={formatUsd(summary.roi_paid_usd)}
+                            sub="ROI paid on your book"
+                            trend={summary.income_pct?.roi}
+                            sparkValues={incomeSpark}
+                            accent="from-violet-500/30 to-purple-600/20"
+                            borderGlow="border-violet-400/25"
+                            icon={<Icon3DChart />}
+                            delay={0.08}
+                        />
+                        <PremiumStatCard
+                            title="Today's profit"
+                            value={formatUsd(summary.today_income_usd)}
+                            sub={
+                                summary.today_income_count > 0
+                                    ? `${summary.today_income_count} credit${summary.today_income_count === 1 ? '' : 's'} · ${summary.today_label || 'Today'}`
+                                    : summary.today_label || 'Today'
+                            }
+                            trend={summary.income_pct?.roi}
+                            sparkValues={incomeSpark.slice(-7)}
+                            accent="from-emerald-400/30 to-lime-600/20"
+                            borderGlow="border-emerald-400/25"
+                            icon={<Icon3DProfit />}
+                            delay={0.12}
+                        />
+                        <PremiumStatCard
+                            title="Lifetime earnings"
+                            value={formatUsd(summary.total_income_usd ?? summary.lifetime_credits_usd)}
+                            sub={`${summary.income_payout_count ?? 0} payouts recorded`}
+                            trend={summary.income_pct?.direct}
+                            sparkValues={incomeSpark}
+                            accent="from-amber-400/25 to-orange-600/15"
+                            borderGlow="border-amber-400/20"
+                            icon={<Icon3DTrophy />}
+                            delay={0.16}
+                        />
+                        <PremiumStatCard
+                            title="Available balance"
+                            value={formatUsdt(summary.balance_usd)}
+                            sub={`Daily ${formatUsdt(buckets.daily_claim_usd)} · Other ${formatUsdt(buckets.other_usd)}`}
+                            sparkValues={incomeSpark}
+                            accent="from-sky-400/30 to-cyan-600/20"
+                            borderGlow="border-sky-400/25"
+                            icon={<Icon3DCoins />}
+                            delay={0.2}
+                        />
+                    </div>
+
+                    <MarketOverviewPanel
+                        racePriceUsd={summary.race_coin_price_usd}
+                        priceSource={summary.race_coin_price_source}
+                        sparkValues={incomeSpark}
+                    />
+
+                    <RoiPerformanceChart monthlySeries={summary.monthly_income_series} summary={summary} />
+
+                    <div className="grid gap-4 lg:grid-cols-2">
+                        <ProfitLossChart monthlySeries={summary.monthly_income_series} />
+                        <PlanIncomeDonut planIncome={summary.plan_income} />
+                    </div>
+
+                    <div className="grid gap-4 lg:grid-cols-5">
+                        <div className="lg:col-span-3">
+                            <IncomeAnalyticsChart monthlySeries={summary.monthly_income_series} />
+                        </div>
+                        <div className="lg:col-span-2">
+                            <IncomeDistributionDonut commissionBreakdown={summary.commission_breakdown} />
+                        </div>
+                    </div>
+
+                    <div className="grid gap-4 lg:grid-cols-2">
+                        <RewardsBarChart planIncome={summary.plan_income} />
+                        <TeamGrowthChart teamSeries={summary.team_growth_series} />
+                    </div>
+
+                    <div className="grid gap-4 lg:grid-cols-2">
+                        <StakingOverview summary={summary} />
+                        <TeamOverview summary={summary} />
+                    </div>
+
+                    <RewardsOverview summary={summary} buckets={buckets} />
 
                     <DailyEarningCard
                         amountUsd={summary.today_income_usd}
@@ -872,13 +897,8 @@ export default function Dashboard({
                         virtualCompound={virtual_compound}
                     />
 
-                    <div className="member-stat-grid gap-3 lg:grid lg:grid-cols-4 lg:gap-4">
-                        {topCards.map((c) => (
-                            <GlassMetricCard key={c.title} {...c} />
-                        ))}
-                    </div>
-
                     <ReferralLinkCopyCard />
+                    <RecentTransactionsTable rows={summary.recent_ledger} typeLabels={typeLabels} />
 
                     <PlanIncomeSection
                         planIncome={summary.plan_income}

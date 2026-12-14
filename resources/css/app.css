@@ -2,6 +2,7 @@
 @import './race-cinematic.css';
 @import './race-site.css';
 @import './member-design-system.css';
+@import './race-premium-v3.css';
 
 @tailwind base;
 @tailwind components;

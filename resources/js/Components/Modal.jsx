@@ -55,7 +55,7 @@ export default function Modal({
                         leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
                     >
                         <DialogPanel
-                            className={`rx-dark-scope relative z-10 mx-auto max-h-[calc(100dvh-1.5rem)] w-full ${maxWidthClass} transform overflow-y-auto overscroll-contain rounded-2xl border border-[#38BDF8]/25 bg-[#0F172A] text-slate-100 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)] transition-all`}
+                            className={`rx-dark-scope race-glass relative z-10 mx-auto max-h-[calc(100dvh-1.5rem)] w-full ${maxWidthClass} transform overflow-y-auto overscroll-contain rounded-2xl border border-cyan-400/30 text-slate-100 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85),0_0_40px_rgba(56,189,248,0.12)] transition-all`}
                         >
                             {children}
                         </DialogPanel>

@@ -9,7 +9,11 @@ export default function PanelCard({ title, children, className = '', icon = null
             className={`race-glass race-pdf-panel relative min-w-0 overflow-hidden rounded-[1.25rem] border ${padding} ${className}`}
         >
             <div
-                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/40 to-transparent"
+                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
+                aria-hidden
+            />
+            <div
+                className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 rounded-full bg-violet-500/15 blur-3xl"
                 aria-hidden
             />
             {title ? (

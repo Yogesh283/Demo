@@ -70,6 +70,7 @@ export default {
                 'rx-glow-lg': '0 0 60px rgba(56, 189, 248, 0.45)',
                 'rx-card': '0 12px 40px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(148, 163, 184, 0.06) inset',
                 'rx-btn': '0 10px 30px rgba(37, 99, 235, 0.4)',
+                'rx-neon': '0 0 32px rgba(34, 211, 238, 0.25), 0 0 48px rgba(139, 92, 246, 0.12)',
             },
             backgroundImage: {
                 'rx-grad': 'linear-gradient(135deg, #2563eb 0%, #38bdf8 55%, #60a5fa 100%)',
